@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Hotel | Book Your Stay</title>
+<body>
+
+<!-- HOME (public landing page) -->
+<section class="view" id="v-home" hidden>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="logo">One Hotel</a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#hotels">Hotels</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#login" class="btn btn-sm">Sign in</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Welcome to One Hotel</h1>
+      <p>Please select your preferred room and choose your check-in and check-out dates to continue your booking.</p>
+      <form class="booking-form" onsubmit="return search(this)">
+        <div class="field"><label for="destination">Room type</label>
+          <select id="destination" name="room"><option>Standard</option><option>Deluxe</option><option>Suite</option><option>Family</option></select></div>
+        <div class="field"><label for="checkin">Check-in</label><input type="date" id="checkin" name="checkin" required></div>
+        <div class="field"><label for="checkout">Check-out</label><input type="date" id="checkout" name="checkout" required></div>
+        <div class="field"><label for="guests">Guests</label>
+          <select id="guests" name="guests"><option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select></div>
+        <button type="submit" class="btn">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="hotels" id="hotels">
+    <div class="container">
+      <h2>Our room types</h2>
+      <div class="hotel-grid">
+        <div class="hotel-card">
+          <div class="hotel-img img1"><img src="images/standard-room.jpg" alt="Standard Room" onerror="this.remove()"><span>Standard</span></div>
+          <div class="hotel-info"><h3>Standard Room</h3><p class="location">Sen Sok, Phnom Penh</p><p class="rating">Rating: 4.7 / 5</p>
+            <p class="price">$120 <span>per night</span></p><a href="#form" class="btn btn-block" onclick="book('Standard')">Book now</a></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-img img2"><img src="images/deluxe-room.jpg" alt="Deluxe Room" onerror="this.remove()"><span>Deluxe</span></div>
+          <div class="hotel-info"><h3>Deluxe Room</h3><p class="location">Sen Sok, Phnom Penh</p><p class="rating">Rating: 4.6 / 5</p>
+            <p class="price">$155 <span>per night</span></p><a href="#form" class="btn btn-block" onclick="book('Deluxe')">Book now</a></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-img img3"><img src="images/suite-room.jpg" alt="Suite Room" onerror="this.remove()"><span>Suite</span></div>
+          <div class="hotel-info"><h3>Suite Room</h3><p class="location">Sen Sok, Phnom Penh</p><p class="rating">Rating: 4.8 / 5</p>
+            <p class="price">$180 <span>per night</span></p><a href="#form" class="btn btn-block" onclick="book('Suite')">Book now</a></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-img img4"><img src="images/family-room.jpg" alt="Family Room" onerror="this.remove()"><span>Family</span></div>
+          <div class="hotel-info"><h3>Family Room</h3><p class="location">Sen Sok, Phnom Penh</p><p class="rating">Rating: 4.4 / 5</p>
+            <p class="price">$150 <span>per night</span></p><a href="#form" class="btn btn-block" onclick="book('Family')">Book now</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2>Thank You For Booking With Us</h2>
+      <p>We hope you enjoy your stay with us. Warm hospitality and a memorable experience await you. We look forward to making your stay special.</p>
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <div class="container">
+      <h3>One Hotel</h3>
+      <p>Email: onehotel@gmail.com</p>
+      <p>Phone: +855 80 888 999</p>
+      <p class="copyright">&copy; 2026 One Hotel.</p>
+    </div>
+  </footer>
+</section>
+
+<!-- LOGIN -->
+<section class="view" id="v-login" hidden>
+  <div class="login"><div class="panel">
+    <h1>One Hotel</h1>
+    <p style="color:var(--muted)">Staff sign in to manage reservations.</p>
+    <form onsubmit="location.hash='dashboard';return false;" style="margin-top:1rem">
+      <div class="field"><label for="u">Email</label><input id="u" type="email" placeholder="staff@onehotel.com" required></div>
+      <div class="field"><label for="p">Password</label><input id="p" type="password" required></div>
+      <button class="btn btn-block">Log in</button>
+      <a href="#home" class="btn btn-line btn-block">Back to website</a>
+    </form>
+  </div></div>
+</section>
+
+<!-- DASHBOARD -->
+<section class="view" id="v-dashboard" hidden>
+  <nav class="side">
+    <a class="brand" href="#dashboard">One Hotel</a>
+    <a class="active" href="#dashboard">Reservations</a>
+    <a href="#form" onclick="fillForm({st:'Pending'})">New reservation</a>
+    <a class="last" href="#home">Log out</a>
+  </nav>
+  <main class="main">
+    <div class="bar"><h1>Reservations</h1><a href="#form" class="btn" onclick="fillForm({st:'Pending'})">Add reservation</a></div>
+    <div class="grid g4 mb">
+      <div class="panel stat"><b>42</b>Rooms total</div>
+      <div class="panel stat"><b>28</b>Occupied</div>
+      <div class="panel stat"><b>6</b>Arrivals today</div>
+      <div class="panel stat"><b>4</b>Departures today</div>
+    </div>
+    <div class="panel">
+      <input class="search" placeholder="Search guest or room" aria-label="Search">
+      <div class="scroll"><table>
+        <thead><tr><th>ID</th><th>Guest</th><th>Room</th><th>Check-in</th><th>Check-out</th><th>Status</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>R-1001</td><td>Amina Rahman</td><td>204 Deluxe</td><td>22 Nov 2026</td><td>25 Nov 2026</td><td><span class="badge ok">Confirmed</span></td><td class="act"><a class="btn btn-sm btn-ink" href="#details">View</a> <a class="btn btn-sm btn-line" href="#form" onclick="fillForm(sample)">Edit</a></td></tr>
+          <tr><td>R-1002</td><td>Daniel Cho</td><td>110 Standard</td><td>23 Nov 2026</td><td>24 Nov 2026</td><td><span class="badge wait">Pending</span></td><td class="act"><a class="btn btn-sm btn-ink" href="#details">View</a> <a class="btn btn-sm btn-line" href="#form" onclick="fillForm(sample)">Edit</a></td></tr>
+          <tr><td>R-1003</td><td>Sara Lindqvist</td><td>301 Suite</td><td>26 Nov 2026</td><td>30 Nov 2026</td><td><span class="badge ok">Confirmed</span></td><td class="act"><a class="btn btn-sm btn-ink" href="#details">View</a> <a class="btn btn-sm btn-line" href="#form" onclick="fillForm(sample)">Edit</a></td></tr>
+          <tr><td>R-1004</td><td>Omar Haddad</td><td>115 Standard</td><td>20 Nov 2026</td><td>22 Nov 2026</td><td><span class="badge no">Cancelled</span></td><td class="act"><a class="btn btn-sm btn-ink" href="#details">View</a> <a class="btn btn-sm btn-line" href="#form" onclick="fillForm(sample)">Edit</a></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </main>
+</section>
+
+<!-- DETAILS -->
+<section class="view" id="v-details" hidden>
+  <nav class="side">
+    <a class="brand" href="#dashboard">One Hotel</a>
+    <a class="active" href="#dashboard">Reservations</a>
+    <a href="#form" onclick="fillForm({st:'Pending'})">New reservation</a>
+    <a class="last" href="#home">Log out</a>
+  </nav>
+  <main class="main">
+    <a href="#dashboard">Back to reservations</a>
+    <div class="bar" style="margin-top:1rem"><h1>Reservation R-1001</h1><span class="badge ok">Confirmed</span></div>
+    <div class="grid g2">
+      <div class="panel">
+        <h2>Guest and stay</h2>
+        <dl>
+          <div class="row"><dt>Guest</dt><dd>Amina Rahman</dd></div>
+          <div class="row"><dt>Phone</dt><dd>+1 555 0142</dd></div>
+          <div class="row"><dt>Email</dt><dd>amina@example.com</dd></div>
+          <div class="row"><dt>Room</dt><dd>204, Deluxe, king bed</dd></div>
+          <div class="row"><dt>Check-in</dt><dd>22 Nov 2026, 2:00 PM</dd></div>
+          <div class="row"><dt>Check-out</dt><dd>25 Nov 2026, 11:00 AM</dd></div>
+          <div class="row"><dt>Guests</dt><dd>2 adults</dd></div>
+          <div class="row"><dt>Notes</dt><dd>Late arrival after 9 PM.</dd></div>
+        </dl>
+      </div>
+      <div class="panel">
+        <h2>Payment</h2>
+        <div class="pr"><span>3 nights x $120</span><span>$360</span></div>
+        <div class="pr"><span>Taxes</span><span>$43</span></div>
+        <div class="pr total"><span>Total</span><span>$403</span></div>
+        <a href="#form" class="btn btn-block" onclick="fillForm(sample)">Edit reservation</a>
+        <button class="btn btn-danger btn-block" onclick="openModal()">Cancel reservation</button>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ADD / EDIT FORM -->
+<section class="view" id="v-form" hidden>
+  <nav class="side">
+    <a class="brand" href="#dashboard">One Hotel</a>
+    <a href="#dashboard">Reservations</a>
+    <a class="active" href="#form" onclick="fillForm({st:'Pending'})">New reservation</a>
+    <a class="last" href="#home">Log out</a>
+  </nav>
+  <main class="main">
+    <h1 style="margin-bottom:1.5rem">Add or edit reservation</h1>
+    <form class="panel" onsubmit="location.hash='dashboard';return false;">
+      <div class="grid g2e">
+        <div class="field"><label for="g">Guest name</label><input id="g" required></div>
+        <div class="field"><label for="ph">Phone</label><input id="ph"></div>
+        <div class="field"><label for="em">Email</label><input id="em" type="email"></div>
+        <div class="field"><label for="rt">Room type</label><select id="rt"><option>Standard</option><option>Deluxe</option><option>Suite</option><option>Family</option></select></div>
+      </div>
+      <div class="grid g3">
+        <div class="field"><label for="rn">Room number</label><input id="rn"></div>
+        <div class="field"><label for="ci">Check-in</label><input id="ci" type="date"></div>
+        <div class="field"><label for="co">Check-out</label><input id="co" type="date"></div>
+        <div class="field"><label for="ad">Guests</label><input id="ad" type="number" min="1"></div>
+        <div class="field"><label for="st">Status</label><select id="st"><option>Confirmed</option><option>Pending</option><option>Cancelled</option></select></div>
+      </div>
+      <div class="field"><label for="nt">Notes</label><textarea id="nt" rows="3"></textarea></div>
+      <button class="btn">Save reservation</button>
+      <a href="#dashboard" class="btn btn-line">Cancel</a>
+    </form>
+  </main>
+</section>
+
+<!-- CANCEL MODAL -->
+<div class="overlay" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+    <h2 id="mt">Cancel R-1001?</h2>
+    <p>The guest will be marked as cancelled and the room released.</p>
+    <div class="btns">
+      <button class="btn btn-line" onclick="closeModal()">Keep reservation</button>
+      <a href="#dashboard" class="btn btn-danger solid">Cancel reservation</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

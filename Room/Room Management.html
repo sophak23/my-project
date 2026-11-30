@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wassup Hotel</title>
+    <link rel="stylesheet" href="Room Management.css">
+</head>
+
+<body>
+<header>
+    <h2>Wassup Hotel</h2>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#booking">Booking</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to One Hotel</h1>
+    <p>Enjoy comfort, luxury, and a memorable stay.</p>
+    <a href="#rooms" class="btn">Explore Rooms</a>
+</section>
+ 
+<section class="rooms" id="rooms">
+   <h2>Our Hotel Rooms</h2>
+    <div class="room-container">
+        <div class="card">
+            <img src="D:\html-E1\image's standard room.jfif" alt="Standard Room">
+            <h3>Standard Room</h3>
+            <p>Rating: 4.7/5</p>
+            <p class="price">$120 / Night</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+        <div class="card">
+            <img src="D:\html-E1\image's deluxe room.jfif" alt="Deluxe Room">
+            <h3>Deluxe Room</h3>
+            <p>Rating: 4.6/5</p>
+            <p class="price">$155 / Night</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+        <div class="card">
+            <img src="D:\html-E1\Suite room.jpg" alt="Suite Room">
+            <h3>Suite Room</h3>
+            <p>Rating: 4.8/5</p>
+            <p class="price">$180 / Night</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+        <div class="card">
+            <img src="D:\html-E1\image's family room.jfif" alt="Family Room">
+            <h3>Family Room</h3>
+            <p>Rating: 4.4/5</p>
+            <p class="price">$150 / Night</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+    </div>
+</section>
+
+<section class="booking" id="booking">
+    <h2>Book Your Room</h2>
+    <form>
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email" required>
+        <select>
+            <option>Standard Room</option>
+            <option>Deluxe Room</option>
+            <option>Suite Room</option>
+            <option>Family Room</option>
+        </select>
+        <input type="date">
+        <input type="date">
+        <input type="number" placeholder="Number of Guests" min="1">
+        <button type="submit" class="btn">Submit Booking</button>
+    </form>
+</section>
+ 
+<section class="about" id="about">
+    <h2>About Wassup Hotel</h2>
+    <p>We provide comfortable rooms, friendly service, and a relaxing experience for every guest.</p>
+</section>
+
+<footer>
+    <h3>Wassup Hotel</h3>
+    <p>Email: wassup@gmail.com</p>
+    <p>Phone: +855 80 888 999</p>
+    <p>© 2026 Wassup Hotel</p>
+</footer>
+</body>
+</html>

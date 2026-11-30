@@ -1,0 +1,12 @@
+.body 
+
+}
+.login{min-height: 100vh;
+display: grid;
+min-height: 0;
+place-items: center;
+padding: 1rem;
+flex-direction: row;
+}
+.login .panel{width: 100%;
+max-width: 400px;}
